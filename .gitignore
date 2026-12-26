@@ -1,0 +1,10 @@
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# never upload the manuscript or the prompts by accident
+*.docx
+~$*
+*.zip
+*.txt

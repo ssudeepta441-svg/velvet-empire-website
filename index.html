@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Velvet Empire: Characters</title>
+<meta name="description" content="The characters of The Velvet Empire, a novel in two volumes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d211a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f2b84b' font-family='Georgia'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/velvet.css"><style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.tools input{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 18px;width:min(280px,100%)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05}
+section h2{font-size:28px;margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 18px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.card .ph{width:100%}
+.card .ph{transition:transform .2s}.card:hover .ph{transform:translateY(-4px)}
+.card strong{display:block;font:400 21px/1.2 var(--disp);margin-top:10px}.card small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+.card .st{color:var(--rose)}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0;border-radius:8px;width:min(960px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#04100ccc}
+.d{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:28px;padding:26px}.d>*{min-width:0}
+.d h2{font-size:38px;line-height:1.1;padding-right:44px}.d h3{font-size:20px;margin:20px 0 6px}.d p{margin:6px 0}
+.x{position:sticky;float:right;top:12px;margin:12px 12px -52px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0 12px}
+.cells a{aspect-ratio:1;border-radius:3px;background:var(--panel2);color:var(--dim);font-size:10px;display:grid;place-items:center;text-decoration:none}
+.cells a[class]{color:#0d211a;font-weight:700}.cells a:hover{outline:2px solid var(--ink)}
+.img{background:var(--bg);border-radius:6px;padding:14px;font-size:14px}
+.go{background:var(--amber);color:#1c1503;border:0;border-radius:99px;padding:8px 18px;font-weight:600;margin-top:10px}
+@media(max-width:700px){.d{grid-template-columns:1fr;padding:18px}.d .ph{max-width:240px}.cells{grid-template-columns:repeat(10,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header class="top"><b>The Velvet Empire</b><nav><a href="index.html" aria-current="page">Characters</a><a href="chapters.html">Chapters</a></nav><span class="count"></span></header>
+<main><h1>Characters</h1>
+<div class="tools"><input id="q" type="search" placeholder="Search name, job or country" aria-label="Search characters"><span id="f" class="tools" style="margin:0"></span></div>
+<div id="list"></div></main><dialog id="dlg" aria-label="Character details"></dialog>
+<script src="assets/velvet-data.js"></script><script src="assets/velvet.js"></script><script>
+const circles=[...new Set(V.people.map(p=>p.circle))].sort((a,b)=>(b.startsWith('Alex'))-(a.startsWith('Alex')));
+let cur='All';const f=document.getElementById('f'),q=document.getElementById('q'),list=document.getElementById('list'),dlg=document.getElementById('dlg');
+f.innerHTML=['All',...circles].map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+f.onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}};q.oninput=draw;
+const met=p=>V.chapters.some(c=>c.written&&['intimate','interacts','present'].some(k=>c[k].includes(p.name)));
+function draw(){f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));const s=q.value.toLowerCase();
+ const h=circles.map(c=>{const m=V.people.filter(p=>p.circle===c&&(cur==='All'||cur===c)&&[p.full,p.prof,p.nat].join(' ').toLowerCase().includes(s));
+  return m.length?`<section><h2>${esc(c)}</h2><div class="grid">${m.map(p=>`<button class="card" data-n="${esc(p.name)}">${ph(p.name)}<strong>${esc(p.full)}</strong><small>${p.age}, ${esc(p.nat)}</small><small>${esc(p.prof)}</small>${met(p)&&p.n?`<small class="st">${esc(p.status)}</small>`:''}</button>`).join('')}</div></section>`:''}).join('');
+ list.innerHTML=h||'<p class="dim">No character matches that search.</p>';fill(list)}
+list.onclick=e=>{const b=e.target.closest('.card');if(b)open_(b.dataset.n)};
+function open_(n){const p=P[n],alex=p.status==='Protagonist';
+ dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="d"><div>${ph(n,2)}</div><div><h2>${esc(p.full)}</h2><p class="dim">${p.age}, ${esc(p.nat)}${p.home?', '+esc(p.home):''}<br>${esc(p.prof)}</p>
+ <p>${esc(p.per)}.</p>${p.role?`<p>${esc(p.role)}</p>`:''}<h3>Looks</h3><p>${esc(p.look)}.</p>
+ ${alex?'':`<h3>Where things stand</h3><p>${esc(p.status)}${p.note?'. '+esc(p.note):'.'}</p>
+ <h3>Chapters</h3><div class="cells">${V.chapters.map(c=>{const l=level(c,n);return `<a href="chapters.html#${c.n}" title="Chapter ${c.n}: ${esc(c.title)}${l?' ('+(c.written?LABEL:{...LABEL,...PLAN})[l]+')':''}"${l?` class="k-${l}"`:''}>${c.n}</a>`}).join('')}</div>
+ <div class="key">${LEVELS.map(l=>`<span><i class="k-${l}"></i>${LABEL[l]}</span>`).join('')}</div>`}</div></div>`;
+ fill(dlg);dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.x').onclick=()=>dlg.close();}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};draw();const h0=decodeURIComponent(location.hash.slice(1));if(P[h0])open_(h0);
+</script></body></html>

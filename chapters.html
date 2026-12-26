@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Velvet Empire: Chapters</title>
+<meta name="description" content="Who appears in each of the 200 chapters of The Velvet Empire.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d211a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f2b84b' font-family='Georgia'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/velvet.css"><style>
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.rail{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.rail .vol{font-size:22px;margin:22px 0 4px}.rail .vol:first-of-type{margin-top:8px}.rail h3{font:600 13px var(--body);color:var(--dim);margin:14px 0 6px}.nums{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.nums button{border:0;background:var(--panel2);border-radius:3px;height:27px;padding:0;font-size:12px;color:var(--dim)}
+.nums button.w{background:var(--mint);color:#0d211a;font-weight:700}.nums button[aria-current]{background:var(--ink);color:var(--bg);font-weight:700;outline:2px solid var(--amber)}
+#d h1{font-size:clamp(36px,5.5vw,68px);line-height:1.02;margin:6px 0 14px}.sum{font-size:18px;max-width:64ch}
+.tag{font-size:14px;color:var(--dim)}.badge{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;margin-left:8px;color:#0d211a;background:var(--mint)}.badge.p{background:none;color:var(--dim);border:1px solid var(--line)}
+.lv{margin-top:32px}.lv h2{font-size:24px;display:flex;align-items:center;gap:12px;margin-bottom:14px}.lv h2 i{width:14px;height:14px;border-radius:3px}
+.row{display:flex;flex-wrap:wrap;gap:16px}.who{width:132px;color:inherit;text-decoration:none}.who strong{display:block;font:400 17px/1.2 var(--disp);margin-top:8px}.who small{color:var(--dim);line-height:1.3;display:block}.who:hover strong{color:var(--amber)}
+.lv.small .who{width:92px}.lv.small .who small{display:none}.lv.small .who strong{font-size:15px}
+.int{list-style:none;margin:0;padding:0;max-width:760px}.int li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}.int b{font-weight:600}
+.step{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.map{margin-top:64px}.map h2{font-size:32px;margin-bottom:10px}.scroll{overflow:auto;max-height:80vh;margin-top:16px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:separate;border-spacing:0;font-size:11px}th,td{border-right:1px solid #1c3a2f;border-bottom:1px solid #1c3a2f;min-width:20px;height:24px;padding:0;text-align:center}
+thead th{position:sticky;top:0;background:var(--panel);z-index:1;font-weight:400}tbody th{position:sticky;left:0;background:var(--panel);text-align:left;padding:0 12px;font-weight:400;font-size:13px;white-space:nowrap}thead th:first-child{left:0;z-index:2}
+td button{display:block;width:100%;height:23px;border:0;border-radius:0;padding:0}table button.n{background:none;color:var(--dim);font-size:11px;width:100%}
+.scene{margin-top:18px;color:var(--rose)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static;max-height:none}.int li{grid-template-columns:1fr}.who{width:104px}}
+</style></head><body>
+<header class="top"><b>The Velvet Empire</b><nav><a href="index.html">Characters</a><a href="chapters.html" aria-current="page">Chapters</a></nav><span class="count"></span></header>
+<main><div class="wrap"><nav class="rail" id="rail" aria-label="Choose a chapter"></nav><article id="d" aria-live="polite"></article></div>
+<section class="map"><h2>Everyone, every chapter</h2><div class="key" id="key"></div><div class="scroll" tabindex="0" role="region" aria-label="Map of characters by chapter"><table id="t"></table></div></section></main>
+<script src="assets/velvet-data.js"></script><script src="assets/velvet.js"></script><script>
+const C=V.chapters,d=document.getElementById('d'),rail=document.getElementById('rail');
+rail.innerHTML=V.arcs.map((a,i)=>`${i%10?'':`<h2 class="vol">Volume ${i?'II':'I'}</h2>`}<h3>Arc ${i%10+1}: ${esc(a)}</h3><div class="nums">${C.slice(i*10,i*10+10).map(c=>`<button data-n="${c.n}" class="${c.written?'w':''}" title="${esc(c.title)}">${c.n}</button>`).join('')}</div>`).join('');
+document.getElementById('key').innerHTML=LEVELS.map(l=>`<span><i class="k-${l}"></i>${LABEL[l]}</span>`).join('');
+const who=n=>`<a class="who" href="index.html#${encodeURIComponent(n)}">${ph(n,.8)}<strong>${esc(P[n].full)}</strong><small>${esc(P[n].prof)}</small></a>`;
+function show(n){const c=C[n-1];if(!c)return;rail.querySelectorAll('button').forEach(b=>+b.dataset.n===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ d.innerHTML=`<div class="tag">Volume ${n>100?'II':'I'}, Chapter ${n}, Arc ${(c.arc-1)%10+1}: ${esc(V.arcs[c.arc-1])}</div><h1>${esc(c.title)}</h1><p class="sum">${esc(c.sum)}</p>
+ ${c.kind?`<p class="scene"><b>${c.kind}</b>: Alex, ${c.intimate.map(x=>n>100?x:x.split(' ')[0]).join(', ')}</p>`:''}
+ ${LEVELS.filter(l=>c[l].length).map(l=>`<div class="lv ${l==='mentioned'?'small':''}"><h2><i class="k-${l}"></i>${(c.written?LABEL:{...LABEL,...PLAN})[l]}</h2><div class="row">${c[l].map(who).join('')}</div></div>`).join('')||'<p class="dim">The outline names none of the women in this chapter. The cast will be filled in when it is written.</p>'}
+ ${c.pairs.length?`<div class="lv"><h2>Who interacts with whom</h2><ul class="int">${c.pairs.map(p=>`<li><b>${esc(p[0].split(' ')[0]==='Alex'?'Alex':p[0])} and ${esc(p[1])}</b><span>${esc(p[2])}</span></li>`).join('')}</ul></div>`:''}
+ <div class="step">${n>1?`<button class="chip" data-go="${n-1}">Previous: ${esc(C[n-2].title)}</button>`:''}${n<C.length?`<button class="chip" data-go="${n+1}">Next: ${esc(C[n].title)}</button>`:''}</div>`;fill(d)}
+const go=n=>{history.replaceState(null,'','#'+n);show(n)};
+rail.onclick=e=>{if(e.target.dataset.n)go(+e.target.dataset.n)};d.onclick=e=>{if(e.target.dataset.go){go(+e.target.dataset.go);scrollTo(0,0)}};
+const W=V.people.filter(p=>p.n),O=V.people.filter(p=>!p.n&&p.status!=='Protagonist');
+const t=document.getElementById('t');t.innerHTML=`<thead><tr><th></th>${C.map(c=>`<th><button class="n" data-n="${c.n}" style="border:0" title="${esc(c.title)}">${c.n}</button></th>`).join('')}</tr></thead><tbody>${[...W,...O].map(p=>`<tr><th scope="row">${esc(p.full)}</th>${C.map(c=>{const l=level(c,p.name);return l?`<td><button class="k-${l}" data-n="${c.n}" aria-label="${esc(p.name)}, chapter ${c.n}: ${LABEL[l]}" title="${esc(p.name)}, chapter ${c.n}: ${LABEL[l]}"></button></td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody>`;
+t.onclick=e=>{if(e.target.dataset.n){go(+e.target.dataset.n);scrollTo(0,0)}};
+addEventListener('hashchange',()=>show(+location.hash.slice(1)||1));show(Math.min(C.length,Math.max(1,+location.hash.slice(1)||1)));
+</script></body></html>
